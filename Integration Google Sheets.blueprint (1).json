@@ -1,0 +1,2030 @@
+{
+    "name": "Integration Google Sheets",
+    "flow": [
+        {
+            "id": 1,
+            "module": "google-sheets:filterRows",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 635663
+            },
+            "mapper": {
+                "from": "drive",
+                "sheetId": "result",
+                "sortOrder": "asc",
+                "spreadsheetId": "1T_KI8KECKbedZmALobqv1bouNhanU5Xx3qPrgfUtafY",
+                "tableFirstRow": "A1:BZ1",
+                "includesHeaders": true,
+                "valueRenderOption": "FORMATTED_VALUE",
+                "dateTimeRenderOption": "FORMATTED_STRING"
+            },
+            "metadata": {
+                "designer": {
+                    "x": -87,
+                    "y": -6
+                },
+                "restore": {
+                    "expect": {
+                        "from": {
+                            "label": "Select from My Drive"
+                        },
+                        "orderBy": {
+                            "mode": "chose"
+                        },
+                        "sheetId": {
+                            "mode": "chose",
+                            "label": "result"
+                        },
+                        "sortOrder": {
+                            "mode": "chose",
+                            "label": "Ascending"
+                        },
+                        "spreadsheetId": {
+                            "mode": "chose",
+                            "label": "Home Security"
+                        },
+                        "tableFirstRow": {
+                            "label": "A-BZ"
+                        },
+                        "includesHeaders": {
+                            "mode": "chose",
+                            "label": "Yes"
+                        },
+                        "valueRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted value"
+                        },
+                        "dateTimeRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted string"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "My Google connection (jasickintel@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "valueRenderOption",
+                        "type": "select",
+                        "label": "Value render option",
+                        "validate": {
+                            "enum": [
+                                "FORMATTED_VALUE",
+                                "UNFORMATTED_VALUE",
+                                "FORMULA"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "dateTimeRenderOption",
+                        "type": "select",
+                        "label": "Date and time render option",
+                        "validate": {
+                            "enum": [
+                                "SERIAL_NUMBER",
+                                "FORMATTED_STRING"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "type": "uinteger",
+                        "label": "Limit"
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "select",
+                        "label": "Spreadsheet ID",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "tableFirstRow",
+                        "type": "select",
+                        "label": "Column range",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "A1:Z1",
+                                "A1:BZ1",
+                                "A1:CZ1",
+                                "A1:DZ1",
+                                "A1:MZ1",
+                                "A1:ZZ1",
+                                "A1:AZZ1",
+                                "A1:BZZ1",
+                                "A1:CZZ1",
+                                "A1:DZZ1",
+                                "A1:MZZ1",
+                                "A1:ZZZ1"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter",
+                        "type": "filter",
+                        "label": "Filter",
+                        "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+                    },
+                    {
+                        "name": "orderBy",
+                        "type": "select",
+                        "label": "Order by"
+                    },
+                    {
+                        "name": "sortOrder",
+                        "type": "select",
+                        "label": "Sort order",
+                        "validate": {
+                            "enum": [
+                                "asc",
+                                "desc"
+                            ]
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__IMTLENGTH__",
+                        "type": "uinteger",
+                        "label": "Total number of bundles"
+                    },
+                    {
+                        "name": "__IMTINDEX__",
+                        "type": "uinteger",
+                        "label": "Bundle order position"
+                    },
+                    {
+                        "name": "__ROW_NUMBER__",
+                        "type": "number",
+                        "label": "Row number"
+                    },
+                    {
+                        "name": "__SPREADSHEET_ID__",
+                        "type": "text",
+                        "label": "Spreadsheet ID"
+                    },
+                    {
+                        "name": "__SHEET__",
+                        "type": "text",
+                        "label": "Sheet"
+                    },
+                    {
+                        "name": "0",
+                        "type": "text",
+                        "label": "profileUrl (A)"
+                    },
+                    {
+                        "name": "1",
+                        "type": "text",
+                        "label": "fullName (B)"
+                    },
+                    {
+                        "name": "2",
+                        "type": "text",
+                        "label": "firstName (C)"
+                    },
+                    {
+                        "name": "3",
+                        "type": "text",
+                        "label": "lastName (D)"
+                    },
+                    {
+                        "name": "4",
+                        "type": "text",
+                        "label": "companyName (E)"
+                    },
+                    {
+                        "name": "5",
+                        "type": "text",
+                        "label": "title (F)"
+                    },
+                    {
+                        "name": "6",
+                        "type": "text",
+                        "label": "companyId (G)"
+                    },
+                    {
+                        "name": "7",
+                        "type": "text",
+                        "label": "companyUrl (H)"
+                    },
+                    {
+                        "name": "8",
+                        "type": "text",
+                        "label": "regularCompanyUrl (I)"
+                    },
+                    {
+                        "name": "9",
+                        "type": "text",
+                        "label": "summary (J)"
+                    },
+                    {
+                        "name": "10",
+                        "type": "text",
+                        "label": "titleDescription (K)"
+                    },
+                    {
+                        "name": "11",
+                        "type": "text",
+                        "label": "industry (L)"
+                    },
+                    {
+                        "name": "12",
+                        "type": "text",
+                        "label": "companyLocation (M)"
+                    },
+                    {
+                        "name": "13",
+                        "type": "text",
+                        "label": "location (N)"
+                    },
+                    {
+                        "name": "14",
+                        "type": "text",
+                        "label": "durationInRole (O)"
+                    },
+                    {
+                        "name": "15",
+                        "type": "text",
+                        "label": "durationInCompany (P)"
+                    },
+                    {
+                        "name": "16",
+                        "type": "text",
+                        "label": "pastExperienceCompanyName (Q)"
+                    },
+                    {
+                        "name": "17",
+                        "type": "text",
+                        "label": "pastExperienceCompanyUrl (R)"
+                    },
+                    {
+                        "name": "18",
+                        "type": "text",
+                        "label": "pastExperienceCompanyTitle (S)"
+                    },
+                    {
+                        "name": "19",
+                        "type": "text",
+                        "label": "pastExperienceDate (T)"
+                    },
+                    {
+                        "name": "20",
+                        "type": "text",
+                        "label": "pastExperienceDuration (U)"
+                    },
+                    {
+                        "name": "21",
+                        "type": "text",
+                        "label": "connectionDegree (V)"
+                    },
+                    {
+                        "name": "22",
+                        "type": "text",
+                        "label": "profileImageUrl (W)"
+                    },
+                    {
+                        "name": "23",
+                        "type": "text",
+                        "label": "sharedConnectionsCount (X)"
+                    },
+                    {
+                        "name": "24",
+                        "type": "text",
+                        "label": "name (Y)"
+                    },
+                    {
+                        "name": "25",
+                        "type": "text",
+                        "label": "vmid (Z)"
+                    },
+                    {
+                        "name": "26",
+                        "type": "text",
+                        "label": "linkedInProfileUrl (AA)"
+                    },
+                    {
+                        "name": "27",
+                        "type": "text",
+                        "label": "isPremium (AB)"
+                    },
+                    {
+                        "name": "28",
+                        "type": "text",
+                        "label": "isOpenLink (AC)"
+                    },
+                    {
+                        "name": "29",
+                        "type": "text",
+                        "label": "query (AD)"
+                    },
+                    {
+                        "name": "30",
+                        "type": "text",
+                        "label": "timestamp (AE)"
+                    },
+                    {
+                        "name": "31",
+                        "type": "text",
+                        "label": "defaultProfileUrl (AF)"
+                    },
+                    {
+                        "name": "32",
+                        "type": "text",
+                        "label": "(AG)"
+                    },
+                    {
+                        "name": "33",
+                        "type": "text",
+                        "label": "(AH)"
+                    },
+                    {
+                        "name": "34",
+                        "type": "text",
+                        "label": "(AI)"
+                    },
+                    {
+                        "name": "35",
+                        "type": "text",
+                        "label": "(AJ)"
+                    },
+                    {
+                        "name": "36",
+                        "type": "text",
+                        "label": "(AK)"
+                    },
+                    {
+                        "name": "37",
+                        "type": "text",
+                        "label": "(AL)"
+                    },
+                    {
+                        "name": "38",
+                        "type": "text",
+                        "label": "(AM)"
+                    },
+                    {
+                        "name": "39",
+                        "type": "text",
+                        "label": "(AN)"
+                    },
+                    {
+                        "name": "40",
+                        "type": "text",
+                        "label": "(AO)"
+                    },
+                    {
+                        "name": "41",
+                        "type": "text",
+                        "label": "(AP)"
+                    },
+                    {
+                        "name": "42",
+                        "type": "text",
+                        "label": "(AQ)"
+                    },
+                    {
+                        "name": "43",
+                        "type": "text",
+                        "label": "(AR)"
+                    },
+                    {
+                        "name": "44",
+                        "type": "text",
+                        "label": "(AS)"
+                    },
+                    {
+                        "name": "45",
+                        "type": "text",
+                        "label": "(AT)"
+                    },
+                    {
+                        "name": "46",
+                        "type": "text",
+                        "label": "(AU)"
+                    },
+                    {
+                        "name": "47",
+                        "type": "text",
+                        "label": "(AV)"
+                    },
+                    {
+                        "name": "48",
+                        "type": "text",
+                        "label": "(AW)"
+                    },
+                    {
+                        "name": "49",
+                        "type": "text",
+                        "label": "(AX)"
+                    },
+                    {
+                        "name": "50",
+                        "type": "text",
+                        "label": "(AY)"
+                    },
+                    {
+                        "name": "51",
+                        "type": "text",
+                        "label": "(AZ)"
+                    },
+                    {
+                        "name": "52",
+                        "type": "text",
+                        "label": "(BA)"
+                    },
+                    {
+                        "name": "53",
+                        "type": "text",
+                        "label": "(BB)"
+                    },
+                    {
+                        "name": "54",
+                        "type": "text",
+                        "label": "(BC)"
+                    },
+                    {
+                        "name": "55",
+                        "type": "text",
+                        "label": "(BD)"
+                    },
+                    {
+                        "name": "56",
+                        "type": "text",
+                        "label": "(BE)"
+                    },
+                    {
+                        "name": "57",
+                        "type": "text",
+                        "label": "(BF)"
+                    },
+                    {
+                        "name": "58",
+                        "type": "text",
+                        "label": "(BG)"
+                    },
+                    {
+                        "name": "59",
+                        "type": "text",
+                        "label": "(BH)"
+                    },
+                    {
+                        "name": "60",
+                        "type": "text",
+                        "label": "(BI)"
+                    },
+                    {
+                        "name": "61",
+                        "type": "text",
+                        "label": "(BJ)"
+                    },
+                    {
+                        "name": "62",
+                        "type": "text",
+                        "label": "(BK)"
+                    },
+                    {
+                        "name": "63",
+                        "type": "text",
+                        "label": "(BL)"
+                    },
+                    {
+                        "name": "64",
+                        "type": "text",
+                        "label": "(BM)"
+                    },
+                    {
+                        "name": "65",
+                        "type": "text",
+                        "label": "(BN)"
+                    },
+                    {
+                        "name": "66",
+                        "type": "text",
+                        "label": "(BO)"
+                    },
+                    {
+                        "name": "67",
+                        "type": "text",
+                        "label": "(BP)"
+                    },
+                    {
+                        "name": "68",
+                        "type": "text",
+                        "label": "(BQ)"
+                    },
+                    {
+                        "name": "69",
+                        "type": "text",
+                        "label": "(BR)"
+                    },
+                    {
+                        "name": "70",
+                        "type": "text",
+                        "label": "(BS)"
+                    },
+                    {
+                        "name": "71",
+                        "type": "text",
+                        "label": "(BT)"
+                    },
+                    {
+                        "name": "72",
+                        "type": "text",
+                        "label": "(BU)"
+                    },
+                    {
+                        "name": "73",
+                        "type": "text",
+                        "label": "(BV)"
+                    },
+                    {
+                        "name": "74",
+                        "type": "text",
+                        "label": "(BW)"
+                    },
+                    {
+                        "name": "75",
+                        "type": "text",
+                        "label": "(BX)"
+                    },
+                    {
+                        "name": "76",
+                        "type": "text",
+                        "label": "(BY)"
+                    },
+                    {
+                        "name": "77",
+                        "type": "text",
+                        "label": "(BZ)"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 2,
+            "module": "openai-gpt-3:CreateCompletion",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 635710
+            },
+            "mapper": {
+                "model": "gpt-3.5-turbo",
+                "top_p": "1",
+                "select": "chat",
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "you are an expert, intelligent writing assistant."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Properly format the name. Remove emojis if present and fix capatalization. Only output the name."
+                    },
+                    {
+                        "role": "user",
+                        "content": "Aaron J. Hayes MSMIT"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Aaron Hayes"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Robert-J Richardson"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Robert Richardson"
+                    },
+                    {
+                        "role": "user",
+                        "content": "Patricia McDermott, CPP"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "Patricia McDermott"
+                    },
+                    {
+                        "role": "user",
+                        "content": "James P. Smith Jr"
+                    },
+                    {
+                        "role": "assistant",
+                        "content": "James Smith"
+                    },
+                    {
+                        "role": "user",
+                        "content": "{{1.`1`}}"
+                    }
+                ],
+                "max_tokens": "128",
+                "temperature": "1",
+                "n_completions": "1",
+                "response_format": "text"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 250,
+                    "y": -5
+                },
+                "restore": {
+                    "expect": {
+                        "stop": {
+                            "mode": "chose"
+                        },
+                        "model": {
+                            "mode": "chose",
+                            "label": "gpt-3.5-turbo"
+                        },
+                        "select": {
+                            "label": "Create a Chat Completion (GPT and o1 models)"
+                        },
+                        "messages": {
+                            "mode": "chose",
+                            "items": [
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "System"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "Assistant"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "Assistant"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "Assistant"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "Assistant"
+                                    }
+                                },
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    }
+                                }
+                            ]
+                        },
+                        "logit_bias": {
+                            "mode": "chose"
+                        },
+                        "response_format": {
+                            "mode": "chose",
+                            "label": "Text"
+                        },
+                        "additionalParameters": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "openai-gpt-3"
+                            },
+                            "label": "My OpenAI connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:openai-gpt-3",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Select Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "chat",
+                                "prompt"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "temperature",
+                        "type": "number",
+                        "label": "Temperature",
+                        "validate": {
+                            "max": 2,
+                            "min": 0
+                        }
+                    },
+                    {
+                        "name": "top_p",
+                        "type": "number",
+                        "label": "Top P",
+                        "validate": {
+                            "max": 1,
+                            "min": 0
+                        }
+                    },
+                    {
+                        "name": "n_completions",
+                        "type": "number",
+                        "label": "Number"
+                    },
+                    {
+                        "name": "frequency_penalty",
+                        "type": "number",
+                        "label": "Frequency Penalty",
+                        "validate": {
+                            "max": 2,
+                            "min": -2
+                        }
+                    },
+                    {
+                        "name": "presence_penalty",
+                        "type": "number",
+                        "label": "Presence Penalty",
+                        "validate": {
+                            "max": 2,
+                            "min": -2
+                        }
+                    },
+                    {
+                        "name": "logit_bias",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "token",
+                                    "type": "text",
+                                    "label": "Token ID",
+                                    "required": true
+                                },
+                                {
+                                    "name": "probability",
+                                    "type": "number",
+                                    "label": "Probability",
+                                    "required": true,
+                                    "validate": {
+                                        "max": 100,
+                                        "min": -100
+                                    }
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Token Probability"
+                        },
+                        "type": "array",
+                        "label": "Token Probability"
+                    },
+                    {
+                        "name": "seed",
+                        "type": "integer",
+                        "label": "Seed"
+                    },
+                    {
+                        "name": "stop",
+                        "spec": {
+                            "name": "value",
+                            "type": "text",
+                            "label": "Stop Sequence"
+                        },
+                        "type": "array",
+                        "label": "Stop Sequences",
+                        "validate": {
+                            "maxItems": 4
+                        }
+                    },
+                    {
+                        "name": "additionalParameters",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Parameter Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "type",
+                                    "type": "select",
+                                    "label": "Input Type",
+                                    "options": [
+                                        {
+                                            "label": "Text",
+                                            "value": "text",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ],
+                                            "default": true
+                                        },
+                                        {
+                                            "label": "Number",
+                                            "value": "number",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "number",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Boolean",
+                                            "value": "boolean",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "boolean",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Date",
+                                            "value": "date",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "date",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Any",
+                                            "value": "any",
+                                            "nested": [
+                                                {
+                                                    "name": "value",
+                                                    "type": "any",
+                                                    "label": "Parameter Value"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Input Parameter"
+                        },
+                        "type": "array",
+                        "label": "Other Input Parameters"
+                    },
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true
+                    },
+                    {
+                        "name": "max_tokens",
+                        "type": "uinteger",
+                        "label": "Max Completion Tokens"
+                    },
+                    {
+                        "name": "messages",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "role",
+                                    "type": "select",
+                                    "label": "Role",
+                                    "options": {
+                                        "store": [
+                                            {
+                                                "label": "System",
+                                                "value": "system",
+                                                "nested": [
+                                                    {
+                                                        "help": "Text content of the message on behalf of the selected __Role__.",
+                                                        "name": "content",
+                                                        "type": "text",
+                                                        "label": "Text Content"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "User",
+                                                "value": "user",
+                                                "nested": [
+                                                    {
+                                                        "help": "Text content of the message on behalf of the selected __Role__.",
+                                                        "name": "content",
+                                                        "type": "text",
+                                                        "label": "Text Content"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "Assistant",
+                                                "value": "assistant",
+                                                "nested": [
+                                                    {
+                                                        "help": "Text content of the message on behalf of the selected __Role__.",
+                                                        "name": "content",
+                                                        "type": "text",
+                                                        "label": "Text Content"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "required": true
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Message"
+                        },
+                        "type": "array",
+                        "label": "Messages",
+                        "required": true
+                    },
+                    {
+                        "name": "response_format",
+                        "type": "select",
+                        "label": "Response Format",
+                        "validate": {
+                            "enum": [
+                                "text",
+                                "json_object"
+                            ]
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "result",
+                        "type": "any",
+                        "label": "Result"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "object",
+                        "type": "text",
+                        "label": "Object"
+                    },
+                    {
+                        "name": "created",
+                        "type": "date",
+                        "label": "Created"
+                    },
+                    {
+                        "name": "model",
+                        "type": "text",
+                        "label": "Model"
+                    },
+                    {
+                        "name": "choices",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "text",
+                                    "type": "text",
+                                    "label": "Text"
+                                },
+                                {
+                                    "name": "index",
+                                    "type": "number",
+                                    "label": "Index"
+                                },
+                                {
+                                    "name": "logprobs",
+                                    "type": "text",
+                                    "label": "Log Probs"
+                                },
+                                {
+                                    "name": "finish_reason",
+                                    "type": "text",
+                                    "label": "Finish Reason"
+                                },
+                                {
+                                    "name": "message",
+                                    "spec": [
+                                        {
+                                            "name": "role",
+                                            "type": "text",
+                                            "label": "Role"
+                                        },
+                                        {
+                                            "name": "content",
+                                            "type": "text",
+                                            "label": "Content"
+                                        },
+                                        {
+                                            "name": "refusal",
+                                            "type": "text",
+                                            "label": "Refusal"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Message"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "Choices"
+                    },
+                    {
+                        "name": "usage",
+                        "spec": [
+                            {
+                                "name": "prompt_tokens",
+                                "type": "number",
+                                "label": "Prompt Tokens"
+                            },
+                            {
+                                "name": "completion_tokens",
+                                "type": "text",
+                                "label": "Completion Tokens"
+                            },
+                            {
+                                "name": "total_tokens",
+                                "type": "number",
+                                "label": "Total Tokens"
+                            },
+                            {
+                                "name": "prompt_tokens_details",
+                                "spec": [
+                                    {
+                                        "name": "cached_tokens",
+                                        "type": "uinteger",
+                                        "label": "Cached Tokens"
+                                    },
+                                    {
+                                        "name": "text_tokens",
+                                        "type": "uinteger",
+                                        "label": "Text Tokens"
+                                    },
+                                    {
+                                        "name": "image_tokens",
+                                        "type": "uinteger",
+                                        "label": "Image Tokens"
+                                    },
+                                    {
+                                        "name": "audio_tokens",
+                                        "type": "uinteger",
+                                        "label": "Audio Tokens"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Prompt Tokens Details"
+                            },
+                            {
+                                "name": "completion_tokens_details",
+                                "spec": [
+                                    {
+                                        "name": "reasoning_tokens",
+                                        "type": "uinteger",
+                                        "label": "Reasoning Tokens"
+                                    },
+                                    {
+                                        "name": "text_tokens",
+                                        "type": "uinteger",
+                                        "label": "Text Tokens"
+                                    },
+                                    {
+                                        "name": "audio_tokens",
+                                        "type": "uinteger",
+                                        "label": "Audio Tokens"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Completion Tokens Details"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Usage"
+                    },
+                    {
+                        "name": "system_fingerprint",
+                        "type": "text",
+                        "label": "System Fingerprint"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 4,
+            "module": "util:SetVariables",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "scope": "roundtrip",
+                "variables": [
+                    {
+                        "name": "fullName",
+                        "value": "{{1.`1`}}"
+                    },
+                    {
+                        "name": "companyName",
+                        "value": "{{1.`4`}}"
+                    },
+                    {
+                        "name": "title",
+                        "value": "{{1.`5`}}"
+                    },
+                    {
+                        "name": "summary",
+                        "value": "{{replace(replace(1.`9`; newline; space); \"\"\"\"; \"'\")}}"
+                    },
+                    {
+                        "name": "titleDiscription",
+                        "value": "{{replace(replace(1.`10`; newline; space); \"\"\"\"; \"'\")}}"
+                    },
+                    {
+                        "name": "companyLocation",
+                        "value": "{{1.`12`}}"
+                    },
+                    {
+                        "name": "location",
+                        "value": "{{1.`13`}}"
+                    }
+                ]
+            },
+            "metadata": {
+                "designer": {
+                    "x": 587,
+                    "y": -3
+                },
+                "restore": {
+                    "expect": {
+                        "scope": {
+                            "label": "One cycle"
+                        },
+                        "variables": {
+                            "items": [
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null
+                            ]
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "variables",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Variable name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "any",
+                                "label": "Variable value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Variables"
+                    },
+                    {
+                        "name": "scope",
+                        "type": "select",
+                        "label": "Variable lifetime",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "roundtrip",
+                                "execution"
+                            ]
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "fullName",
+                        "type": "any",
+                        "label": "fullName"
+                    },
+                    {
+                        "name": "companyName",
+                        "type": "any",
+                        "label": "companyName"
+                    },
+                    {
+                        "name": "title",
+                        "type": "any",
+                        "label": "title"
+                    },
+                    {
+                        "name": "summary",
+                        "type": "any",
+                        "label": "summary"
+                    },
+                    {
+                        "name": "titleDiscription",
+                        "type": "any",
+                        "label": "titleDiscription"
+                    },
+                    {
+                        "name": "companyLocation",
+                        "type": "any",
+                        "label": "companyLocation"
+                    },
+                    {
+                        "name": "location",
+                        "type": "any",
+                        "label": "location"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "http:ActionSendData",
+            "version": 3,
+            "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+            },
+            "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://api.anymailfinder.com/v5.0/search/person.json",
+                "data": "{\n    \"company_name\":\"{{1.`4`}}\",\n    \"full_name\":\"{{2.choices[].message.content}}\",\n    \"title\":\"{{4.title}}\",\n    \"summary\":\"{{4.summary}}\",\n    \"titleDiscription\":\"{{4.titleDiscription}}\",\n    \"companyLocation\":\"{{4.companyLocation}}\",\n    \"location\":\"{{4.location}}\"\n}",
+                "gzip": true,
+                "method": "post",
+                "headers": [
+                    {
+                        "name": "Authorization",
+                        "value": "Bearer a6rRw4jBlQNvovncVn90lE3w"
+                    },
+                    {
+                        "name": "X-Webhook-Url",
+                        "value": "https://hook.us2.make.com/05i2lj9d6ddcrn1w9i38g1teasxd72pi"
+                    }
+                ],
+                "timeout": "",
+                "useMtls": false,
+                "authPass": "",
+                "authUser": "",
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "serializeUrl": false,
+                "shareCookies": false,
+                "parseResponse": false,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "followAllRedirects": false,
+                "rejectUnauthorized": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": 884,
+                    "y": -5
+                },
+                "restore": {
+                    "expect": {
+                        "qs": {
+                            "mode": "chose"
+                        },
+                        "method": {
+                            "mode": "chose",
+                            "label": "POST"
+                        },
+                        "headers": {
+                            "mode": "chose",
+                            "items": [
+                                null,
+                                null
+                            ]
+                        },
+                        "bodyType": {
+                            "label": "Raw"
+                        },
+                        "contentType": {
+                            "label": "JSON (application/json)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "handleErrors",
+                        "type": "boolean",
+                        "label": "Evaluate all states as errors (except for 2xx and 3xx )",
+                        "required": true
+                    },
+                    {
+                        "name": "useNewZLibDeCompress",
+                        "type": "hidden"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "serializeUrl",
+                        "type": "boolean",
+                        "label": "Serialize URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "get",
+                                "head",
+                                "post",
+                                "put",
+                                "patch",
+                                "delete",
+                                "options"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "qs",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Query String"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "validate": {
+                            "enum": [
+                                "raw",
+                                "x_www_form_urlencoded",
+                                "multipart_form_data"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "parseResponse",
+                        "type": "boolean",
+                        "label": "Parse response",
+                        "required": true
+                    },
+                    {
+                        "name": "authUser",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "authPass",
+                        "type": "password",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "timeout",
+                        "type": "uinteger",
+                        "label": "Timeout",
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "ca",
+                        "type": "cert",
+                        "label": "Self-signed certificate"
+                    },
+                    {
+                        "name": "rejectUnauthorized",
+                        "type": "boolean",
+                        "label": "Reject connections that are using unverified (self-signed) certificates",
+                        "required": true
+                    },
+                    {
+                        "name": "followRedirect",
+                        "type": "boolean",
+                        "label": "Follow redirect",
+                        "required": true
+                    },
+                    {
+                        "name": "useQuerystring",
+                        "type": "boolean",
+                        "label": "Disable serialization of multiple same query string keys as arrays",
+                        "required": true
+                    },
+                    {
+                        "name": "gzip",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    },
+                    {
+                        "name": "useMtls",
+                        "type": "boolean",
+                        "label": "Use Mutual TLS",
+                        "required": true
+                    },
+                    {
+                        "name": "contentType",
+                        "type": "select",
+                        "label": "Content type",
+                        "validate": {
+                            "enum": [
+                                "text/plain",
+                                "application/json",
+                                "application/xml",
+                                "text/xml",
+                                "text/html",
+                                "custom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Request content"
+                    },
+                    {
+                        "name": "followAllRedirects",
+                        "type": "boolean",
+                        "label": "Follow all redirect",
+                        "required": true
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 6,
+                    "module": "builtin:Ignore",
+                    "version": 1,
+                    "metadata": {
+                        "designer": {
+                            "x": 1184,
+                            "y": -5
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": [
+                [
+                    {
+                        "id": 5,
+                        "module": "openai-gpt-3:CreateCompletion",
+                        "version": 1,
+                        "parameters": {
+                            "__IMTCONN__": 493882
+                        },
+                        "mapper": {
+                            "model": "gpt-4o",
+                            "top_p": "1",
+                            "select": "chat",
+                            "messages": [
+                                {
+                                    "role": "system",
+                                    "content": "You are an expert, intelligent writing assistent."
+                                },
+                                {
+                                    "role": "user",
+                                    "content": "Write a personalized icebreaker to be used in a cold email. Use the provided LinkIn profile as information. Be succint, casual, informal, and use a spartan tone of voice. Respond in JSON only. End with some variation of \"figured i'd say hello\". Relate personalization back to the user to simulate some type of shared interest."
+                                },
+                                {
+                                    "role": "user",
+                                    "content": "{\n  \"fullName\": \"Ashish Rampal\",\n  \"companyName\": \"Zurich Technology Solutions - ISO9001 and TL9000 Registered Company\",\n  \"title\": \"COO and Co-Founder\",\n  \"summary\": \"With over 35 years of experience in the medical imaging, operations, and technology sectors, I am a passionate and results-oriented technology executive and entrepreneur. I co-founded Zurich Technology Solutions, an ISO9001 and TL9000 registered company that provides innovative and customized solutions for the telecommunications industry. I also serve as the CEO of TEK Medical Systems, a subsidiary of All Imaging Systems that offers a provably secure, decentralized, and open KYC blockchain solution for the healthcare sector.My core competencies include scaling businesses organically and inorganically, developing partnerships, transforming operations, and building the process discipline necessary for long-term value creation. I have demonstrated expertise in driving operational excellence, supporting revenue growth and margin expansion, and delivering strong P&L performance in both startup and multinational environments. I have also led M&A and investment activities, as well as served as a group accountability chair for the Entrepreneurs' Organization. I operate at all levels across the organization to develop a singularity of purpose and deliver a compelling thesis while improving customer experience through strategic analysis and disciplined process change.\",\n  \"titleDescription\": \"Passionate, results-oriented technology executive with a consistent track record in driving operational excellence, in support of revenue growth and margin expansion to deliver strong P&L performance in both startup and multinational environments. Demonstrated expertise in scaling businesses organically (and inorganically), developing partnerships, transforming operations and building the process discipline necessary for long term value creation. Well grounded, strategic thinker who combines attention to detail, strong interpersonal skills and broad technical knowledge to drive operations from vision to successful execution. Have led M&A and investment activities. Experienced in building & developing high-powered teams and fostering a continuous learning environment. Well versed in engaging with, and being a representative on, Board of Directors, as well as engaging with investors.P&L Accountability | Sales and Marketing | Revenue Growth | Margin Expansion | Operational Excellence | Corporate Strategy / Execution | Business Development | Mergers and Acquisition (M&A) | Business Transformation\"\n}"
+                                },
+                                {
+                                    "role": "assistant",
+                                    "content": "{\n  \"icebreaker\": \"Hey Ashish,\\n\\nYour work with results-oriented technologies is very impressive. As someone who loves to bear the fruit of discipline and strategic thinking, I figured I'd say hello.\"\n}"
+                                },
+                                {
+                                    "role": "user",
+                                    "content": "{\n  \"fullName\": \"Justin Allen\",\n  \"companyName\": \"Wyyerd Fiber\",\n  \"title\": \"Director of Operations & Finance\",\n  \"summary\": \"I’m a seasoned leader in customer relations and employee relations. I’m expert in troubleshooting, reporting, analytics and streamlining tasks.I have made an impact in every job I’ve had by always finding a way to make the team more efficient. With little knowledge and training of a new job, I’ve stepped into many roles and made an immediate impact by identifying tasks that require more time than necessary.I’ve worn many hats in my career-programmer, technician, strategist, mentor and leader. In all of these roles, I have always found myself in a position leading others to success, even if it wasn’t part of my job description. Ensuring my team has all the tools required to be successful is the always my major focus. All my actual experience has taught me that my professional value boils down to the following:- - I think outside the box.- - I just want to win and I don’t care who gets credit.- - I am calm under pressure.- - If there is a fire, I will run to it put it out.- - I am multi-linguist in a technology driven world. I speak fluent geek, trainer, designer and difficult client. Understanding multiple aspects equals fewer steps and missteps, resulting in money saved.Making professional acquaintances is something I love to do. Please reach out if you want to talk technology, business or football.Specialties: Operational management, hiring, troubleshooting, spreadsheet automation, training, customer care, employee development\",\n  \"titleDescription\": \"My primary responsibilities include planning, reporting, and developing strategies for the growth of Wyyerd Fiber. I also lead the California Service & Delivery team, which is comprised of Representatives who collectively are the first point of contact for customers and others who contact California Wyyerd and therefore are truly the “face of Pacific Wyyerd” to customers and the community.My responsibilities include:*Financial Planning & Analysis (FP&A) – compilation and analysis of results as well as recommendations for projections and assumptions across all areas of the income statement, balance sheet and cash flow statement for collaboration and review by the GM and local leadership*Financial and operational reporting/tracking of KPIs across functional areas including sales, marketing, service delivery, customer care, operations and network support*Recommendations for improvements to drive efficiencies and benefits via process, tools or other innovations*Business case development and financial analysis for expansion and other investment projects, and comparisons across potential projects, to enable management to prioritize among projects*Oversee the day-to-day operations of the customer service/tech support team*Work with teams on use of company and customer facing systems. Coordinate othertechnical training as needed for team and support staff*Formulate and administer company policies within the customer service/tech supportdepartment*Review customer service activities to see that goals are being accomplished efficiently*Capture and report billing and growth data to determine department or division progresstoward stated goals and objectives*Confer with GM and other administrative personnel to review achievements and discussrequired changes in goals or objectives resulting from current status and conditions\"\n}"
+                                },
+                                {
+                                    "role": "assistant",
+                                    "content": "{\n  \"icebreaker\": \"Hey Justin,\\n\\nYou have impressive skills, especially being a multi-linguist! Your experience to think outside the box and just wanting to win caught my eye, so I figured I'd say hello.\"\n}"
+                                },
+                                {
+                                    "role": "user",
+                                    "content": "{\n    \"companyName\": \"1.4\",\n    \"fullName\": \"{{4.fullName}}\",\n    \"title\":\"{{4.title}}\",\n    \"summary\":\"{{4.summary}}\",\n    \"titleDescription\":\"{{4.titleDiscription}}\"\n}"
+                                }
+                            ],
+                            "max_tokens": "256",
+                            "temperature": ".8",
+                            "n_completions": "1",
+                            "response_format": "text"
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 1388,
+                                "y": -735,
+                                "messages": [
+                                    {
+                                        "category": "link",
+                                        "severity": "warning",
+                                        "message": "This module is not connected to the flow. This module and everything after it will be skipped during execution. <autoconnect>Link it to your scenario to include them.</autoconnect>"
+                                    },
+                                    {
+                                        "category": "reference",
+                                        "severity": "warning",
+                                        "message": "Referenced module 'Tools - Set multiple variables' [4] is not accessible."
+                                    }
+                                ]
+                            },
+                            "restore": {
+                                "expect": {
+                                    "stop": {
+                                        "mode": "chose"
+                                    },
+                                    "model": {
+                                        "mode": "chose",
+                                        "label": "gpt-4o (system)"
+                                    },
+                                    "select": {
+                                        "label": "Create a Chat Completion (GPT Models)"
+                                    },
+                                    "messages": {
+                                        "mode": "chose",
+                                        "items": [
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "System"
+                                                }
+                                            },
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "User"
+                                                }
+                                            },
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "User"
+                                                }
+                                            },
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "Assistant"
+                                                }
+                                            },
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "User"
+                                                }
+                                            },
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "Assistant"
+                                                }
+                                            },
+                                            {
+                                                "role": {
+                                                    "mode": "chose",
+                                                    "label": "User"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "logit_bias": {
+                                        "mode": "chose"
+                                    },
+                                    "response_format": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "additionalParameters": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                "parameters": {
+                                    "__IMTCONN__": {
+                                        "data": {
+                                            "scoped": "true",
+                                            "connection": "openai-gpt-3"
+                                        },
+                                        "label": "My OpenAI connection"
+                                    }
+                                }
+                            },
+                            "parameters": [
+                                {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:openai-gpt-3",
+                                    "label": "Connection",
+                                    "required": true
+                                }
+                            ],
+                            "expect": [
+                                {
+                                    "name": "select",
+                                    "type": "select",
+                                    "label": "Select Method",
+                                    "required": true,
+                                    "validate": {
+                                        "enum": [
+                                            "chat",
+                                            "prompt"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "max_tokens",
+                                    "type": "number",
+                                    "label": "Max Tokens",
+                                    "required": true
+                                },
+                                {
+                                    "name": "temperature",
+                                    "type": "number",
+                                    "label": "Temperature",
+                                    "validate": {
+                                        "max": 2,
+                                        "min": 0
+                                    }
+                                },
+                                {
+                                    "name": "top_p",
+                                    "type": "number",
+                                    "label": "Top P",
+                                    "validate": {
+                                        "max": 1,
+                                        "min": 0
+                                    }
+                                },
+                                {
+                                    "name": "n_completions",
+                                    "type": "number",
+                                    "label": "Number"
+                                },
+                                {
+                                    "name": "frequency_penalty",
+                                    "type": "number",
+                                    "label": "Frequency Penalty",
+                                    "validate": {
+                                        "max": 2,
+                                        "min": -2
+                                    }
+                                },
+                                {
+                                    "name": "presence_penalty",
+                                    "type": "number",
+                                    "label": "Presence Penalty",
+                                    "validate": {
+                                        "max": 2,
+                                        "min": -2
+                                    }
+                                },
+                                {
+                                    "name": "logit_bias",
+                                    "spec": {
+                                        "name": "value",
+                                        "spec": [
+                                            {
+                                                "name": "token",
+                                                "type": "text",
+                                                "label": "Token ID",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "probability",
+                                                "type": "number",
+                                                "label": "Probability",
+                                                "required": true,
+                                                "validate": {
+                                                    "max": 100,
+                                                    "min": -100
+                                                }
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Token Probability"
+                                    },
+                                    "type": "array",
+                                    "label": "Token Probability"
+                                },
+                                {
+                                    "name": "response_format",
+                                    "type": "select",
+                                    "label": "Response Format",
+                                    "validate": {
+                                        "enum": [
+                                            "text",
+                                            "json_object"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "seed",
+                                    "type": "integer",
+                                    "label": "Seed"
+                                },
+                                {
+                                    "name": "stop",
+                                    "spec": {
+                                        "name": "value",
+                                        "type": "text",
+                                        "label": "Stop Sequence"
+                                    },
+                                    "type": "array",
+                                    "label": "Stop Sequences",
+                                    "validate": {
+                                        "maxItems": 4
+                                    }
+                                },
+                                {
+                                    "name": "additionalParameters",
+                                    "spec": {
+                                        "name": "value",
+                                        "spec": [
+                                            {
+                                                "name": "key",
+                                                "type": "text",
+                                                "label": "Parameter Name",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "type",
+                                                "type": "select",
+                                                "label": "Input Type",
+                                                "options": [
+                                                    {
+                                                        "label": "Text",
+                                                        "value": "text",
+                                                        "nested": [
+                                                            {
+                                                                "name": "value",
+                                                                "type": "text",
+                                                                "label": "Parameter Value"
+                                                            }
+                                                        ],
+                                                        "default": true
+                                                    },
+                                                    {
+                                                        "label": "Number",
+                                                        "value": "number",
+                                                        "nested": [
+                                                            {
+                                                                "name": "value",
+                                                                "type": "number",
+                                                                "label": "Parameter Value"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "label": "Boolean",
+                                                        "value": "boolean",
+                                                        "nested": [
+                                                            {
+                                                                "name": "value",
+                                                                "type": "boolean",
+                                                                "label": "Parameter Value"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "label": "Date",
+                                                        "value": "date",
+                                                        "nested": [
+                                                            {
+                                                                "name": "value",
+                                                                "type": "date",
+                                                                "label": "Parameter Value"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "label": "Any",
+                                                        "value": "any",
+                                                        "nested": [
+                                                            {
+                                                                "name": "value",
+                                                                "type": "any",
+                                                                "label": "Parameter Value"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Input Parameter"
+                                    },
+                                    "type": "array",
+                                    "label": "Other Input Parameters"
+                                },
+                                {
+                                    "name": "model",
+                                    "type": "select",
+                                    "label": "Model",
+                                    "required": true
+                                },
+                                {
+                                    "name": "messages",
+                                    "spec": {
+                                        "name": "value",
+                                        "spec": [
+                                            {
+                                                "name": "role",
+                                                "type": "select",
+                                                "label": "Role",
+                                                "options": [
+                                                    {
+                                                        "label": "System",
+                                                        "value": "system"
+                                                    },
+                                                    {
+                                                        "label": "User",
+                                                        "value": "user"
+                                                    },
+                                                    {
+                                                        "label": "Assistant",
+                                                        "value": "assistant"
+                                                    }
+                                                ],
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "content",
+                                                "type": "text",
+                                                "label": "Message Content"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Message"
+                                    },
+                                    "type": "array",
+                                    "label": "Messages",
+                                    "required": true
+                                }
+                            ],
+                            "advanced": true
+                        }
+                    }
+                ]
+            ]
+        },
+        "zone": "us2.make.com",
+        "notes": []
+    }
+}
